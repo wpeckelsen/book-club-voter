@@ -78,8 +78,6 @@ export function AddBookDialog({ role, ownedCount, onClose, onDone }: Props) {
     if (searchQuery.length >= MIN_SEARCH_LENGTH) void runSearch(searchQuery, mode);
   }
 
-
-
   async function add(draft: BookDraft) {
     setAdding(true); setError("");
     try {
