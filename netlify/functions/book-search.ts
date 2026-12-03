@@ -39,10 +39,15 @@ export default handle(async (request) => {
   searchUrl.searchParams.set("fields", "key,title,author_name,cover_i,isbn,first_publish_year");
   searchUrl.searchParams.set("limit", "12");
 
+  const contact = process.env.OPEN_LIBRARY_CONTACT?.trim().replace(/[\r\n]/g, "");
+  const userAgent = contact
+    ? `book-club-voter/1.0 (${contact})`
+    : "book-club-voter/1.0";
+
   let response: globalThis.Response;
   try {
     response = await fetch(searchUrl, {
-      headers: { Accept: "application/json", "User-Agent": "book-club-voter/1.0" },
+      headers: { Accept: "application/json", "User-Agent": userAgent },
       signal: AbortSignal.timeout(10_000),
     });
   } catch {
