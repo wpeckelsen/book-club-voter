@@ -33,7 +33,7 @@ Requirements: Node.js 20 or newer and npm.
    openssl rand -base64 48
    ```
 
-   Put the first hash in `USER_PASSWORD_HASH`, the second in `ADMIN_PASSWORD_HASH`, and the random string in `SESSION_SECRET`. Do not commit `.env`.
+   Put the first hash in `USER_PASSWORD_HASH`, the second in `ADMIN_PASSWORD_HASH`, and the random string in `SESSION_SECRET`. Set `OPEN_LIBRARY_CONTACT` to a contact email or phone; it is sent to Open Library in the search request's `User-Agent`. Do not commit `.env`.
 
 3. Start Vite, Functions, and local Blobs through Netlify Dev:
 
@@ -48,7 +48,7 @@ Requirements: Node.js 20 or newer and npm.
 ## Production deployment on Netlify
 
 1. Push this repository to GitHub and create a Netlify site from it. `netlify.toml` already configures the build command, publish directory, Functions, and SPA fallback.
-2. In **Site configuration → Environment variables**, set `USER_PASSWORD_HASH`, `ADMIN_PASSWORD_HASH`, and a unique random `SESSION_SECRET` for Production.
+2. In **Project configuration → Environment variables**, set `USER_PASSWORD_HASH`, `ADMIN_PASSWORD_HASH`, and a unique random `SESSION_SECRET` for Production. Set `OPEN_LIBRARY_CONTACT` to a contact email or phone for Functions.
 3. Deploy. The production site-wide blob store defaults to `book-club-v1` and survives subsequent deploys. Development and deploy previews use separate store names.
 4. Share the site URL and regular password with the group. Share the Admin password only with the administrator.
 
