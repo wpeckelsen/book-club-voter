@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Example already-read book",
+    "authors": ["Author Name"],
+    "isbn13": "9780306406157",
+    "reason": "already_read",
+    "note": "Read by the club in 2024."
+  },
+  {
+    "title": "An unavailable title",
+    "author": "Another Author",
+    "reason": "unavailable_library"
+  }
+]
